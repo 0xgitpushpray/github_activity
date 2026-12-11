@@ -56,7 +56,7 @@ For example:
 
 Example output:
 
-    - Pushed 3 commits to 0xgitpushpray/github_activity
+    - Pushed to main in 0xgitpushpray/github_activity
     - Opened an issue in 0xgitpushpray/github_activity
     - Starred 0xgitpushpray/github_activity
     - Forked 0xgitpushpray/github_activity into username/github_activity
