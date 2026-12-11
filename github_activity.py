@@ -52,12 +52,19 @@ def format_event(event):
     payload = event.get("payload", {})
 
     if event_type == "PushEvent":
-        commits = payload.get("commits") or []
-        count = len(commits)
+        ref = payload.get("ref") or ""
+        branch = ref[len("refs/heads/"):] if ref.startswith("refs/heads/") else ref
+        target = f"{branch} in {repo}" if branch else repo
 
+        # The Events API no longer lists a push's commits, so the count is only shown when it's there.
+        commits = payload.get("commits")
+        if not commits:
+            return f"- Pushed to {target}"
+
+        count = len(commits)
         if count == 1:
-            return f"- Pushed 1 commit to {repo}"
-        return f"- Pushed {count} commits to {repo}"
+            return f"- Pushed 1 commit to {target}"
+        return f"- Pushed {count} commits to {target}"
 
     if event_type == "IssuesEvent":
         action = payload.get("action", "updated")
